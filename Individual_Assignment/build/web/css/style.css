@@ -1,0 +1,293 @@
+/* ===============================
+   HOLLOW KNIGHT THEME - ENHANCED
+   Dark, elegant, blue/white glow
+   + Soul particles, void depth, pale accents
+   =============================== */
+
+/* Animated background with void depths */
+@keyframes voidPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes soulFloat {
+    0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+    50% { opacity: 0.4; }
+    100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+}
+
+body {
+   font-family: "Trajan Pro", "Cinzel", "Georgia", serif;
+    background: 
+        url('https://i.pinimg.com/1200x/0b/1b/4c/0b1b4c0a50bb4a2d9d54df8823967ca5.jpg') center/cover no-repeat fixed,
+        radial-gradient(ellipse at top, #0a0e1a 0%, #000000 60%),
+        linear-gradient(180deg, #050508 0%, #0d0d12 50%, #000000 100%);
+    color: #e8ecf1;
+    padding: 20px;
+    text-shadow: 0 0 4px #000;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Void depth overlay - adds atmosphere */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(103, 140, 218, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(136, 170, 255, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: voidPulse 8s ease-in-out infinite;
+}
+
+/* Soul particle effects */
+body::after {
+    content: '✦ ✧ ⬡ ⬢ ✦ ✧';
+    position: fixed;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    color: rgba(136, 170, 255, 0.3);
+    letter-spacing: 80px;
+    animation: soulFloat 12s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Main content wrapper */
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+h1, h3 {
+    text-align: center;
+    color: #dfe7f2;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 
+        0 0 8px #678cda,
+        0 0 20px rgba(103, 140, 218, 0.4);
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Pale glow accent lines */
+h1::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #88aaff, transparent);
+    margin: 10px auto 0;
+    box-shadow: 0 0 10px #88aaff;
+}
+
+/* ===== Form Container ===== */
+form {
+    width: 45%;
+    margin: 0 auto;
+    background: rgba(20, 20, 30, 0.9);
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #6b85c2;
+    box-shadow: 
+        0 0 15px #1d2842,
+        0 0 40px rgba(107, 133, 194, 0.2),
+        inset 0 0 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+/* Pale ore corners decoration */
+form::before,
+form::after {
+    content: '◆';
+    position: absolute;
+    font-size: 12px;
+    color: #88aaff;
+    text-shadow: 0 0 10px #88aaff;
+}
+
+form::before {
+    top: 10px;
+    left: 10px;
+}
+
+form::after {
+    bottom: 10px;
+    right: 10px;
+}
+
+/* ===== Labels ===== */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #c6d4e5;
+    text-shadow: 0 0 4px rgba(103, 140, 218, 0.3);
+}
+
+/* ===== Input & Textarea ===== */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    background: #1a1b22;
+    border: 1px solid #4d618f;
+    color: #e8ecf1;
+    box-shadow: 
+        inset 0 0 6px #000,
+        inset 0 0 20px rgba(0, 0, 0, 0.8);
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #88aaff;
+    box-shadow: 
+        0 0 8px #88aaff,
+        0 0 15px rgba(136, 170, 255, 0.3),
+        inset 0 0 6px #000;
+    background: #1f2028;
+}
+
+/* ===== Button ===== */
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to bottom, #4b62a3, #293557);
+    color: white;
+    border: 1px solid #5a76c4;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 
+        0 0 15px #1d2542,
+        0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Soul energy effect on button */
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(136, 170, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+button:hover {
+    background: linear-gradient(to bottom, #5a76c4, #344674);
+    box-shadow: 
+        0 0 25px #7a96f7,
+        0 0 40px rgba(122, 150, 247, 0.4),
+        inset 0 0 20px rgba(136, 170, 255, 0.1);
+    border-color: #88aaff;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ===== Profile Output Box ===== */
+.profile-box {
+    width: 55%;
+    margin: 25px auto;
+    background: rgba(18, 18, 28, 0.9);
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #6b85c2;
+    box-shadow: 
+        0 0 20px #1d2842,
+        0 0 50px rgba(107, 133, 194, 0.2),
+        inset 0 0 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+/* Decorative soul vessel corners */
+.profile-box::before,
+.profile-box::after {
+    content: 'o';
+    position: absolute;
+    font-size: 16px;
+    color: #88aaff;
+    text-shadow: 0 0 12px #88aaff;
+    opacity: 0.6;
+}
+
+.profile-box::before {
+    top: 15px;
+    right: 15px;
+}
+
+.profile-box::after {
+    bottom: 15px;
+    left: 15px;
+}
+
+.profile-box p {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #dee6f5;
+    padding-left: 20px;
+    position: relative;
+}
+
+/* Small pale glow bullets */
+.profile-box p::before {
+    content: '-';
+    position: absolute;
+    left: 0;
+    color: #88aaff;
+    font-size: 10px;
+    text-shadow: 0 0 6px #88aaff;
+}
+
+h3 {
+    color: #bfcde6;
+    text-shadow: 
+        0 0 6px #678cda,
+        0 0 15px rgba(103, 140, 218, 0.3);
+    border-bottom: 1px solid rgba(107, 133, 194, 0.3);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    form {
+        width: 70%;
+    }
+    .profile-box {
+        width: 75%;
+    }
+}
+
+@media (max-width: 768px) {
+    form, .profile-box {
+        width: 90%;
+    }
+}
